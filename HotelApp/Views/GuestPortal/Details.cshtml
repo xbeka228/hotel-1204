@@ -1,0 +1,57 @@
+@{
+    var lang = Context.Request.Cookies["lang"] ?? "ru";
+    string roomType = ViewBag.Type ?? "Standard";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center shadow-lg p-3 p-md-5 rounded-4 bg-white border">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+            <div id="roomCarousel" class="carousel slide carousel-fade shadow rounded-4 overflow-hidden" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="/images/@(roomType)_1.jpg" class="d-block w-100" style="height: 450px; object-fit: cover;">
+                        <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+                            <h5>@(lang == "kz" ? "Интерьер" : "Интерьер")</h5>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/images/@(roomType)_2.jpg" class="d-block w-100" style="height: 450px; object-fit: cover;">
+                        <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+                            <h5>@(lang == "kz" ? "Жайлылық" : "Уют")</h5>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#roomCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#roomCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-5 p-lg-5">
+            <h1 class="fw-bold display-5">@(lang == "kz" ? (roomType == "Luxe" ? "Люкс" : roomType == "Comfort" ? "Жайлы" : "Стандартты") : roomType)</h1>
+            
+            <div class="my-4 lead text-muted">
+                @if (roomType == "Luxe") {
+                    <p>@(lang == "kz" ? "Қаланың панорамалық көрінісі бар премиум пәтер." : "Премиальный апартамент с панорамным видом на город.")</p>
+                } else {
+                    <p>@(lang == "kz" ? "Барлық қолайлы жағдайлары бар жайлы нөмір." : "Уютный номер со всеми удобствами для комфортного отдыха.")</p>
+                }
+            </div>
+
+            <div class="row mb-4 small text-muted">
+                <div class="col-6"><i class="bi bi-wifi text-success me-2"></i> Wi-Fi</div>
+                <div class="col-6"><i class="bi bi-snow text-success me-2"></i> AC</div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <a asp-action="Book" asp-route-type="@roomType" class="btn btn-dark btn-lg rounded-pill fw-bold shadow">
+                    @(lang == "kz" ? "Брондауға өту" : "Перейти к бронированию")
+                </a>
+                <a asp-action="Catalog" class="btn btn-link text-muted">@(lang == "kz" ? "Артқа" : "Назад")</a>
+            </div>
+        </div>
+    </div>
+</div>

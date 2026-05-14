@@ -1,0 +1,46 @@
+@{
+    var lang = Context.Request.Cookies["lang"] ?? "ru";
+    ViewData["Title"] = lang == "kz" ? "Брондау" : "Бронирование";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="text-end mb-2">
+                <a class="btn btn-sm @(lang == "ru" ? "btn-primary" : "btn-light")" asp-controller="Language" asp-action="SetLanguage" asp-route-culture="ru">RU</a>
+                <a class="btn btn-sm @(lang == "kz" ? "btn-primary" : "btn-light")" asp-controller="Language" asp-action="SetLanguage" asp-route-culture="kz">KZ</a>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="bg-dark p-4 text-center text-white">
+                    <h3 class="mb-0">@(lang == "kz" ? "Өтінімді рәсімдеу" : "Оформление заявки")</h3>
+                    <small>@(lang == "kz" ? "Санат" : "Категория"): <strong>@ViewBag.Type</strong></small>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="SendRequest" method="post">
+                        <input type="hidden" name="type" value="@ViewBag.Type" />
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">@(lang == "kz" ? "Толық АЖТ (ФИО)" : "Полное ФИО")</label>
+                            @* Убрали твое имя, поставили нейтральный пример *@
+                            <input name="fullName" class="form-control form-control-lg bg-light" 
+                                   placeholder="@(lang == "kz" ? "Аты-жөніңізді жазыңыз" : "Введите ваше ФИО")" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">@(lang == "kz" ? "Телефон нөмірі" : "Номер телефона")</label>
+                            <div class="input-group">
+                                <span class="input-group-text">+7</span>
+                                <input name="phone" class="form-control form-control-lg bg-light" placeholder="7071234567" maxlength="10" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow">
+                            @(lang == "kz" ? "Тексеруге жіберу" : "Отправить на проверку")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

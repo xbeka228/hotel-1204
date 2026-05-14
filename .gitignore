@@ -1,0 +1,20 @@
+.DS_Store
+**/.DS_Store
+
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE folders
+.vs/
+.vscode/
+
+# Logs
+*.log

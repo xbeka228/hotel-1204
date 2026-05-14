@@ -1,0 +1,56 @@
+@{
+    // Получаем текущий язык из куки (по умолчанию русский)
+    var lang = Context.Request.Cookies["lang"] ?? "ru";
+    ViewData["Title"] = lang == "kz" ? "Каталог" : "Каталог";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="fw-bold mb-0">@(lang == "kz" ? "Біздің нөмірлер" : "Наши номера")</h1>
+            <p class="text-muted">@(lang == "kz" ? "Өзіңізге ыңғайлы нөмірді таңдаңыз" : "Выберите подходящий вам класс комфорта")</p>
+        </div>
+        <div class="bg-light p-2 rounded-pill shadow-sm">
+            <a class="btn btn-sm @(lang == "ru" ? "btn-primary shadow-sm" : "btn-light") rounded-pill px-3" 
+               asp-controller="Language" asp-action="SetLanguage" asp-route-culture="ru">RU</a>
+            <a class="btn btn-sm @(lang == "kz" ? "btn-primary shadow-sm" : "btn-light") rounded-pill px-3" 
+               asp-controller="Language" asp-action="SetLanguage" asp-route-culture="kz">KZ</a>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        @foreach (var roomClass in new[] { 
+            new { Name = "Standard", Kz = "Стандартты", Color = "primary", Price = "15 000" }, 
+            new { Name = "Comfort", Kz = "Жайлы", Color = "info", Price = "25 000" }, 
+            new { Name = "Luxe", Kz = "Люкс", Color = "warning", Price = "45 000" } 
+        })
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden transition-hover">
+                    @* Показываем первое фото из галереи *@
+                    <img src="/images/@(roomClass.Name)_1.jpg" class="card-img-top" style="height:250px; object-fit:cover;" alt="@roomClass.Name">
+                    
+                    <div class="card-body text-center p-4">
+                        <h3 class="fw-bold card-title">@(lang == "kz" ? roomClass.Kz : roomClass.Name)</h3>
+                        <div class="h4 text-primary fw-bold my-3">@roomClass.Price ₸ <small class="text-muted" style="font-size:0.6em;">/ @(lang == "kz" ? "түн" : "ночь")</small></div>
+                        
+                        <a asp-action="Details" asp-route-type="@roomClass.Name" class="btn btn-outline-dark w-100 rounded-pill fw-bold">
+                            <i class="bi bi-info-circle me-1"></i> @(lang == "kz" ? "Толығырақ" : "Подробнее")
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="/" class="btn btn-link text-muted text-decoration-none">
+            <i class="bi bi-arrow-left"></i> @(lang == "kz" ? "Басты бетке" : "На главную")
+        </a>
+    </div>
+</div>
+
+<style>
+    .transition-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .transition-hover:hover { transform: translateY(-10px); box-shadow: 0 1rem 3rem rgba(0,0,0,0.1) !important; }
+</style>

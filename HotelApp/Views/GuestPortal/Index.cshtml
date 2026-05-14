@@ -1,0 +1,33 @@
+<div class="container py-5">
+    <h2 class="text-center mb-4">Забронировать номер</h2>
+    <form asp-action="Book" method="post" class="shadow p-4 rounded bg-white">
+        <h4>1. Ваши данные</h4>
+        <div class="row mb-4">
+            <div class="col-md-4"><input name="fullName" class="form-control" placeholder="ФИО" required /></div>
+            <div class="col-md-4"><input name="docId" class="form-control" placeholder="ИИН" required /></div>
+            <div class="col-md-4"><input name="phone" class="form-control" placeholder="Телефон" /></div>
+        </div>
+
+        <h4>2. Выбор номера и дат</h4>
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label>Тип номера</label>
+                <select name="roomId" class="form-select" required>
+                    @foreach (var room in ViewBag.Rooms)
+                    {
+                        <option value="@room.Id">@room.RoomNumber - @room.Type (@room.PricePerNight ₸/ночь)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label>Заезд</label>
+                <input type="date" name="checkIn" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label>Выезд</label>
+                <input type="date" name="checkOut" class="form-control" required />
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100">Подтвердить бронь</button>
+    </form>
+</div>

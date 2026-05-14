@@ -1,0 +1,37 @@
+@model HotelApp.Models.Booking
+
+<div class="container mt-4">
+    <div class="card shadow border-0 p-4">
+        <h2 class="fw-bold text-center mb-4">Оформление брони</h2>
+        <form asp-action="Create">
+            @* СКРЫТОЕ ПОЛЕ: Оно передает ID заявки, чтобы она удалилась после нажатия кнопки *@
+            <input type="hidden" name="RequestIdFromForm" value="@ViewBag.RequestId" />
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Гость</label>
+                <select asp-for="GuestId" class="form-select" asp-items="ViewBag.GuestId"></select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Номер</label>
+                <select asp-for="RoomId" class="form-select" asp-items="ViewBag.RoomId"></select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Дата заезда</label>
+                    <input asp-for="CheckIn" type="date" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Дата выезда</label>
+                    <input asp-for="CheckOut" type="date" class="form-control" />
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill">Подтвердить бронь</button>
+                <a asp-action="Index" class="btn btn-link">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@{
+    Layout = "_Layout";
+    var lang = Context.Request.Cookies["lang"] ?? "ru";
+}
+
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-3 fw-bold">🏨 @(lang == "kz" ? "Қонақ үйді автоматтандыру" : "Автоматизация отеля")</h1>
+        <p class="lead text-muted">@(lang == "kz" ? "Жүйемен жұмыс істеу үшін мәртебеңізді таңдаңыз" : "Пожалуйста, выберите ваш статус для работы с системой")</p>
+    </div>
+
+    <div class="row g-4 justify-content-center mt-4">
+        <div class="col-md-5">
+            <div class="card h-100 shadow-lg border-0 rounded-4 text-center p-4 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-person-walking display-1 text-primary mb-4"></i>
+                    <h2 class="fw-bold">@(lang == "kz" ? "Мен Қонақпын" : "Я Гость")</h2>
+                    <p class="text-muted px-3">@(lang == "kz" ? "Бос нөмірлерді қарау, санатты таңдау және жылдам брондау." : "Просмотр свободных номеров, выбор категории и мгновенное бронирование.")</p>
+                    <a asp-controller="GuestPortal" asp-action="Catalog" class="btn btn-primary btn-lg w-100 rounded-pill mt-3 shadow">@(lang == "kz" ? "Кіру" : "Войти")</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card h-100 shadow-lg border-0 rounded-4 text-center p-4 hover-card">
+                <div class="card-body">
+                    <i class="bi bi-person-badge-fill display-1 text-dark mb-4"></i>
+                    <h2 class="fw-bold">@(lang == "kz" ? "Мен Қызметкермін" : "Я Сотрудник")</h2>
+                    <p class="text-muted px-3">@(lang == "kz" ? "Тұрғын үй қорын басқару, тіркеу және есептілікті қарау." : "Управление жилым фондом, регистрация заезда и просмотр отчетности.")</p>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-dark btn-lg w-100 rounded-pill mt-3 shadow">@(lang == "kz" ? "Панельге өту" : "Перейти в панель")</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-card { transition: all 0.3s ease; }
+    .hover-card:hover { transform: translateY(-10px); }
+</style>
